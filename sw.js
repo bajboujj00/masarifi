@@ -1,6 +1,6 @@
 // يحفظ واجهة التطبيق في الهاتف حتى يفتح فورا وبدون إنترنت.
 // عند نشر نسخة جديدة: غيّر رقم النسخة هنا.
-const V = 'masarifi-v4';
+const V = 'masarifi-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

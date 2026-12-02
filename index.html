@@ -162,7 +162,8 @@ button{border:0;background:none;cursor:pointer;padding:0}
 .tot+.tot{border-top:1px solid var(--line)}
 .tot span{color:var(--muted)}
 .tot b{font-weight:600}
-.tot.net b{font-size:19px}
+.tot.net b{font-size:19px;white-space:nowrap}
+.tot span small{display:block;font-size:11.5px}
 .donut{position:relative;width:170px;height:170px;margin:4px auto 14px}
 .donut svg{width:100%;height:100%;transform:rotate(-90deg)}
 .donut circle{fill:none;stroke-width:14}
@@ -234,7 +235,12 @@ input[type=search]::-webkit-search-cancel-button{opacity:.5}
 .shh .av{width:36px;height:36px;font-size:13px}
 .end{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .end small{color:var(--muted);font-size:11.5px}
-.amt.lent{color:var(--in)}.amt.borrowed{color:var(--out)}
+.amt.lent{color:var(--in)}.amt.borrowed{color:var(--out)}.amt.owed{color:var(--acc)}
+.prog.owed i{background:var(--acc)}
+.dhero.owed{background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.dhero.owed .big,.bigamt.owed input{color:var(--acc)}
+.seg.s4 button,.seg.s3 button{font-size:13px;padding:0 4px}
+.seg button.on.lent{color:var(--in)}.seg button.on.owed{color:var(--acc)}.seg button.on.borrowed{color:var(--out)}
 .chip{font-style:normal;font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;white-space:nowrap;background:var(--card2);color:var(--muted)}
 .chip.late{background:color-mix(in srgb,var(--out) 14%,transparent);color:var(--out)}
 .chip.soon{background:color-mix(in srgb,#F59E0B 16%,transparent);color:#B45309}
@@ -319,9 +325,9 @@ const L = {
 Object.assign(L.ar, { search:'بحث', searchPh:'ابحث في التعليقات والفئات والمبالغ', results:'{n} نتيجة', noResults:'لا توجد نتائج.', undo:'تراجع', connectT:'الربط بـ Google Drive', apiUrl:'رابط Apps Script', token:'الرمز السري', connect:'ربط', connecting:'جار الربط…', connected:'تم الربط بـ Google Drive', connectFail:'تعذر الربط. تحقق من الرابط والرمز.', authFail:'الرمز السري غير صحيح: صحّحه في الإعدادات', disconnect:'إلغاء الربط', demoConnect:'وضع تجريبي: اضغط للربط بـ Google Drive', editCat:'تعديل الفئة', color:'اللون', saveCat:'حفظ الفئة', catSaved:'تم حفظ الفئة', catUsed:'{n} عملية تستعمل هذه الفئة وستبقى بدون أيقونة', install:'تثبيت التطبيق على الهاتف' });
 Object.assign(L.fr, { search:'Rechercher', searchPh:'Notes, catégories, montants', results:'{n} résultat(s)', noResults:'Aucun résultat.', undo:'Annuler', connectT:'Connexion à Google Drive', apiUrl:'Lien Apps Script', token:'Code secret', connect:'Connecter', connecting:'Connexion…', connected:'Connecté à Google Drive', connectFail:'Connexion impossible. Vérifiez le lien et le code.', authFail:'Code secret incorrect : corrigez-le dans les réglages', disconnect:'Déconnecter', demoConnect:'Mode démo : touchez pour relier Google Drive', editCat:'Modifier la catégorie', color:'Couleur', saveCat:'Enregistrer', catSaved:'Catégorie enregistrée', catUsed:'{n} opération(s) utilisent cette catégorie', install:'Installer l’application' });
 Object.assign(L.en, { search:'Search', searchPh:'Notes, categories, amounts', results:'{n} result(s)', noResults:'No results.', undo:'Undo', connectT:'Connect to Google Drive', apiUrl:'Apps Script link', token:'Secret code', connect:'Connect', connecting:'Connecting…', connected:'Connected to Google Drive', connectFail:'Could not connect. Check the link and the code.', authFail:'Wrong secret code: fix it in Settings', disconnect:'Disconnect', demoConnect:'Demo mode: tap to connect Google Drive', editCat:'Edit category', color:'Color', saveCat:'Save category', catSaved:'Category saved', catUsed:'{n} transaction(s) use this category', install:'Install the app' });
-Object.assign(L.ar, { debts:'الديون', owedMe:'لي عند الناس', iOwe:'عليّ للناس', lentF:'أقرضتُ (لي)', borrowedF:'اقترضتُ (عليّ)', openN:'{n} مفتوح', settled:'مسددة', dueSoon:'مستحقات قريبة', newDebt:'دين جديد', editDebt:'تعديل الدين', person:'اسم الشخص', debtDate:'تاريخ الدين', firstDue:'تاريخ الاستحقاق', instN:'عدد الأقساط الشهرية', instPrev:'{n} أقساط شهرية × {a}، أولها في {d}', duePrev:'يُستحق في {d}', noDuePrev:'بدون تاريخ استحقاق: لن يظهر في التذكير', restMe:'المتبقي لك', restI:'المتبقي عليك', paidOf:'سُدد {a} من {b}', schedule:'جدول الأقساط', payments:'الدفعات', noPays:'لم تُسجل أي دفعة بعد.', addPay:'تسجيل دفعة', savePay:'حفظ الدفعة', paySaved:'تم تسجيل الدفعة', payDeleted:'تم حذف الدفعة', debtSaved:'تم حفظ الدين', debtDeleted:'تم حذف الدين', delDebt:'حذف الدين وكل دفعاته', remind:'تذكير الشخص', calendar:'إلى التقويم', stPaid:'مسدد', stPart:'جزئي', stLate:'متأخر {n} يوم', stToday:'يُستحق اليوم', stIn:'بعد {n} يوم', instK:'القسط {k} من {n}', fullyPaid:'مسدد بالكامل', noDebtsT:'لا توجد ديون هنا', noDebtsB:'اضغط + لتسجيل ما أقرضته أو اقترضته.', needPerson:'اكتب اسم الشخص', needDue:'حدد تاريخ الاستحقاق لتقسيم المبلغ', tooMuch:'المبلغ أكبر من المتبقي', dueAlert:'{n} مستحقات تحتاج انتباهك', remindMsg:'مرحبا {p}، تذكير ودي بخصوص مبلغ {a} المستحق بتاريخ {d}. شكرا لك.', calLent:'استرجاع دين من {p}', calBorrowed:'سداد دين لـ {p}', edit:'تعديل', ofT:'من {a}', leftA:'بقي {a}' });
-Object.assign(L.fr, { debts:'Dettes', owedMe:'On me doit', iOwe:'Je dois', lentF:'J’ai prêté', borrowedF:'J’ai emprunté', openN:'{n} en cours', settled:'Soldées', dueSoon:'Échéances proches', newDebt:'Nouvelle dette', editDebt:'Modifier la dette', person:'Nom de la personne', debtDate:'Date', firstDue:'Échéance', instN:'Nombre de mensualités', instPrev:'{n} mensualités × {a}, la première le {d}', duePrev:'À rembourser le {d}', noDuePrev:'Sans échéance : pas de rappel', restMe:'Reste à recevoir', restI:'Reste à payer', paidOf:'{a} remboursé sur {b}', schedule:'Échéancier', payments:'Paiements', noPays:'Aucun paiement pour l’instant.', addPay:'Ajouter un paiement', savePay:'Enregistrer le paiement', paySaved:'Paiement enregistré', payDeleted:'Paiement supprimé', debtSaved:'Dette enregistrée', debtDeleted:'Dette supprimée', delDebt:'Supprimer la dette et ses paiements', remind:'Relancer', calendar:'Agenda', stPaid:'Payé', stPart:'Partiel', stLate:'{n} j de retard', stToday:'Aujourd’hui', stIn:'Dans {n} j', instK:'Mensualité {k} sur {n}', fullyPaid:'Entièrement remboursé', noDebtsT:'Aucune dette ici', noDebtsB:'Touchez + pour noter un prêt ou un emprunt.', needPerson:'Saisissez le nom', needDue:'Indiquez l’échéance pour étaler le montant', tooMuch:'Montant supérieur au reste', dueAlert:'{n} échéance(s) à surveiller', remindMsg:'Bonjour {p}, petit rappel concernant {a} à régler le {d}. Merci.', calLent:'Récupérer le prêt de {p}', calBorrowed:'Rembourser {p}', edit:'Modifier', ofT:'sur {a}', leftA:'reste {a}' });
-Object.assign(L.en, { debts:'Debts', owedMe:'Owed to me', iOwe:'I owe', lentF:'I lent', borrowedF:'I borrowed', openN:'{n} open', settled:'Settled', dueSoon:'Coming due', newDebt:'New debt', editDebt:'Edit debt', person:'Person’s name', debtDate:'Date', firstDue:'Due date', instN:'Monthly installments', instPrev:'{n} monthly installments × {a}, first on {d}', duePrev:'Due on {d}', noDuePrev:'No due date: no reminders', restMe:'Left to receive', restI:'Left to pay', paidOf:'{a} repaid of {b}', schedule:'Schedule', payments:'Payments', noPays:'No payments yet.', addPay:'Record payment', savePay:'Save payment', paySaved:'Payment saved', payDeleted:'Payment deleted', debtSaved:'Debt saved', debtDeleted:'Debt deleted', delDebt:'Delete debt and its payments', remind:'Remind', calendar:'Calendar', stPaid:'Paid', stPart:'Partly paid', stLate:'{n} d late', stToday:'Due today', stIn:'In {n} d', instK:'Installment {k} of {n}', fullyPaid:'Fully repaid', noDebtsT:'No debts here', noDebtsB:'Tap + to record money you lent or borrowed.', needPerson:'Enter the person’s name', needDue:'Set a due date to split the amount', tooMuch:'More than what is left', dueAlert:'{n} payment(s) need attention', remindMsg:'Hi {p}, a friendly reminder about {a} due on {d}. Thank you.', calLent:'Collect debt from {p}', calBorrowed:'Repay {p}', edit:'Edit', ofT:'of {a}', leftA:'{a} left' });
+Object.assign(L.ar, { debts:'الديون', owedMe:'لي عند الناس', iOwe:'عليّ للناس', lentF:'أقرضتُ (لي)', borrowedF:'اقترضتُ (عليّ)', openN:'{n} مفتوح', settled:'مسددة', dueSoon:'مستحقات قريبة', newDebt:'دين جديد', editDebt:'تعديل الدين', person:'اسم الشخص', debtDate:'تاريخ الدين', firstDue:'تاريخ الاستحقاق', instN:'عدد الأقساط الشهرية', instPrev:'{n} أقساط شهرية × {a}، أولها في {d}', duePrev:'يُستحق في {d}', noDuePrev:'بدون تاريخ استحقاق: لن يظهر في التذكير', restMe:'المتبقي لك', restI:'المتبقي عليك', paidOf:'سُدد {a} من {b}', schedule:'جدول الأقساط', payments:'الدفعات', noPays:'لم تُسجل أي دفعة بعد.', addPay:'تسجيل دفعة', savePay:'حفظ الدفعة', paySaved:'تم تسجيل الدفعة', payDeleted:'تم حذف الدفعة', debtSaved:'تم حفظ الدين', debtDeleted:'تم حذف الدين', delDebt:'حذف الدين وكل دفعاته', remind:'تذكير الشخص', calendar:'إلى التقويم', stPaid:'مسدد', stPart:'جزئي', stLate:'متأخر {n} يوم', stToday:'يُستحق اليوم', stIn:'بعد {n} يوم', instK:'القسط {k} من {n}', fullyPaid:'مسدد بالكامل', noDebtsT:'لا توجد ديون هنا', noDebtsB:'اضغط + لتسجيل ما أقرضته أو اقترضته.', needPerson:'اكتب اسم الشخص', needDue:'حدد تاريخ الاستحقاق لتقسيم المبلغ', tooMuch:'المبلغ أكبر من المتبقي', dueAlert:'{n} مستحقات تحتاج انتباهك', remindMsg:'مرحبا {p}، تذكير ودي بخصوص مبلغ {a} المستحق بتاريخ {d}. شكرا لك.', calLent:'استرجاع دين من {p}', calBorrowed:'سداد دين لـ {p}', edit:'تعديل', ofT:'من {a}', leftA:'بقي {a}', owedF:'مستحق لي (عمل)', segLent:'سلفاتي', segOwed:'مستحقاتي', segBorrowed:'ديون عليّ', collect:'تسجيل استخلاص', collected:'تم الاستخلاص وسُجل كمدخول', autoIncome:'كل استخلاص يُسجَّل تلقائيا كمدخول في فئة «مستحقات».', restOwed:'لم يُستخلص بعد', calOwed:'استخلاص مستحقات من {p}', catOwed:'مستحقات', general:'تقرير عام', rTitleGeneral:'التقرير العام', fileGeneral:'تقرير-عام', debtsH:'الديون والمستحقات في نهاية الفترة', lentOut:'سلفات لي لم تُسترجع', owedOut:'مستحقات لي لم تُستخلص', borrowedOut:'ديون عليّ لم تُسدد', position:'الوضعية الإجمالية (الرصيد + ما لي − ما عليّ)', paidH:'المسدد', restH:'المتبقي', dirLent:'سلف', dirOwed:'مستحقات', dirBorrowed:'دين عليّ', personPh:'الاسم أو الجهة' });
+Object.assign(L.fr, { debts:'Dettes', owedMe:'On me doit', iOwe:'Je dois', lentF:'J’ai prêté', borrowedF:'J’ai emprunté', openN:'{n} en cours', settled:'Soldées', dueSoon:'Échéances proches', newDebt:'Nouvelle dette', editDebt:'Modifier la dette', person:'Nom de la personne', debtDate:'Date', firstDue:'Échéance', instN:'Nombre de mensualités', instPrev:'{n} mensualités × {a}, la première le {d}', duePrev:'À rembourser le {d}', noDuePrev:'Sans échéance : pas de rappel', restMe:'Reste à recevoir', restI:'Reste à payer', paidOf:'{a} remboursé sur {b}', schedule:'Échéancier', payments:'Paiements', noPays:'Aucun paiement pour l’instant.', addPay:'Ajouter un paiement', savePay:'Enregistrer le paiement', paySaved:'Paiement enregistré', payDeleted:'Paiement supprimé', debtSaved:'Dette enregistrée', debtDeleted:'Dette supprimée', delDebt:'Supprimer la dette et ses paiements', remind:'Relancer', calendar:'Agenda', stPaid:'Payé', stPart:'Partiel', stLate:'{n} j de retard', stToday:'Aujourd’hui', stIn:'Dans {n} j', instK:'Mensualité {k} sur {n}', fullyPaid:'Entièrement remboursé', noDebtsT:'Aucune dette ici', noDebtsB:'Touchez + pour noter un prêt ou un emprunt.', needPerson:'Saisissez le nom', needDue:'Indiquez l’échéance pour étaler le montant', tooMuch:'Montant supérieur au reste', dueAlert:'{n} échéance(s) à surveiller', remindMsg:'Bonjour {p}, petit rappel concernant {a} à régler le {d}. Merci.', calLent:'Récupérer le prêt de {p}', calBorrowed:'Rembourser {p}', edit:'Modifier', ofT:'sur {a}', leftA:'reste {a}', owedF:'À encaisser', segLent:'Prêts', segOwed:'À encaisser', segBorrowed:'Je dois', collect:'Encaisser', collected:'Encaissé et ajouté aux revenus', autoIncome:'Chaque encaissement est ajouté aux revenus (catégorie « مستحقات »).', restOwed:'Reste à encaisser', calOwed:'Encaisser auprès de {p}', catOwed:'مستحقات', general:'Rapport global', rTitleGeneral:'Rapport global', fileGeneral:'rapport-global', debtsH:'Dettes et créances en fin de période', lentOut:'Prêts non remboursés', owedOut:'Créances non encaissées', borrowedOut:'Dettes à rembourser', position:'Situation globale (solde + créances − dettes)', paidH:'Payé', restH:'Reste', dirLent:'Prêt', dirOwed:'Créance', dirBorrowed:'Dette', personPh:'Nom ou organisme' });
+Object.assign(L.en, { debts:'Debts', owedMe:'Owed to me', iOwe:'I owe', lentF:'I lent', borrowedF:'I borrowed', openN:'{n} open', settled:'Settled', dueSoon:'Coming due', newDebt:'New debt', editDebt:'Edit debt', person:'Person’s name', debtDate:'Date', firstDue:'Due date', instN:'Monthly installments', instPrev:'{n} monthly installments × {a}, first on {d}', duePrev:'Due on {d}', noDuePrev:'No due date: no reminders', restMe:'Left to receive', restI:'Left to pay', paidOf:'{a} repaid of {b}', schedule:'Schedule', payments:'Payments', noPays:'No payments yet.', addPay:'Record payment', savePay:'Save payment', paySaved:'Payment saved', payDeleted:'Payment deleted', debtSaved:'Debt saved', debtDeleted:'Debt deleted', delDebt:'Delete debt and its payments', remind:'Remind', calendar:'Calendar', stPaid:'Paid', stPart:'Partly paid', stLate:'{n} d late', stToday:'Due today', stIn:'In {n} d', instK:'Installment {k} of {n}', fullyPaid:'Fully repaid', noDebtsT:'No debts here', noDebtsB:'Tap + to record money you lent or borrowed.', needPerson:'Enter the person’s name', needDue:'Set a due date to split the amount', tooMuch:'More than what is left', dueAlert:'{n} payment(s) need attention', remindMsg:'Hi {p}, a friendly reminder about {a} due on {d}. Thank you.', calLent:'Collect debt from {p}', calBorrowed:'Repay {p}', edit:'Edit', ofT:'of {a}', leftA:'{a} left', owedF:'Receivable', segLent:'Lent', segOwed:'Receivable', segBorrowed:'I owe', collect:'Record collection', collected:'Collected and added to income', autoIncome:'Each collection is added to income (category “مستحقات”).', restOwed:'Not collected yet', calOwed:'Collect from {p}', catOwed:'مستحقات', general:'Overall report', rTitleGeneral:'Overall report', fileGeneral:'overall-report', debtsH:'Debts and receivables at period end', lentOut:'Loans not repaid', owedOut:'Receivables not collected', borrowedOut:'Debts I still owe', position:'Overall position (balance + owed to me − I owe)', paidH:'Paid', restH:'Left', dirLent:'Loan', dirOwed:'Receivable', dirBorrowed:'I owe', personPh:'Name or organisation' });
 // أسماء الفئات الافتراضية بالفرنسية والإنجليزية
 const CATN = { 'وقود':['Carburant','Fuel'], 'مشتريات منزلية':['Courses','Groceries'], 'طعام ومقاهي':['Restos & cafés','Food & cafés'], 'فواتير ماء وكهرباء':['Eau & électricité','Utilities'], 'هاتف وإنترنت':['Téléphone & internet','Phone & internet'], 'نقل':['Transport','Transport'], 'صحة ودواء':['Santé','Health'], 'سكن وكراء':['Logement','Housing'], 'سيارة وصيانة':['Voiture','Car'], 'ملابس':['Vêtements','Clothing'], 'تعليم وكتب':['Éducation','Education'], 'ترفيه وسفر':['Loisirs & voyages','Leisure & travel'], 'هدايا وصدقات':['Cadeaux & dons','Gifts & charity'], 'أخرى':['Autre','Other'], 'راتب':['Salaire','Salary'], 'عمل حر':['Freelance','Freelance'], 'مبيعات':['Ventes','Sales'], 'هدية':['Cadeau','Gift'] };
 const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
@@ -680,9 +686,27 @@ function donut(list, type, total) {
         <span class="pct num">${Math.round(p)}%</span></div>`; }).join('')}</div>`;
 }
 
+// ما لي وما عليّ كما كان في آخر يوم من الفترة (نفس حساب الخادم في التقرير العام)
+function debtsAt(to) {
+  const out = { lent: 0, owed: 0, borrowed: 0 };
+  S.debts.filter(d => d.date <= to).forEach(d => {
+    const rest = r2(d.amount - S.pays.reduce((s, p) => p.debt === d.id && p.date <= to ? s + p.amount : s, 0));
+    if (rest > 0) out[d.dir] += rest;
+  });
+  return out;
+}
+function debtsBox(s) {
+  const o = debtsAt(R.to), pos = s.i - s.e + o.lent + o.owed - o.borrowed, [pt, pf] = t('position').split(' (');
+  return `<div class="card box"><h4>${t('debtsH')}</h4>
+    <div class="tot"><span>${t('lentOut')}</span><b class="amt lent">${money(r2(o.lent))}</b></div>
+    <div class="tot"><span>${t('owedOut')}</span><b class="amt owed">${money(r2(o.owed))}</b></div>
+    <div class="tot"><span>${t('borrowedOut')}</span><b class="amt borrowed">${money(r2(o.borrowed))}</b></div>
+    <div class="tot net"><span>${pt}<small>${pf.replace(')', '')}</small></span><b><span class="num">${(pos < 0 ? '−' : '') + nf.format(Math.abs(r2(pos)))}</span> ${esc(cur())}</b></div></div>`;
+}
 function renderReports() {
   const ok = R.from && R.to && R.from <= R.to;
-  const list = ok ? S.tx.filter(x => x.date >= R.from && x.date <= R.to && (R.type === 'all' || x.type === R.type)) : [];
+  const list = ok ? S.tx.filter(x => x.date >= R.from && x.date <= R.to && (R.type === 'all' || R.type === 'general' || x.type === R.type)) : [];
+  const all = R.type === 'all' || R.type === 'general';
   const s = sums(list);
   $('#view').innerHTML = header(t('reports')) + `
   <div class="card box">
@@ -693,15 +717,16 @@ function renderReports() {
       <label class="fld"><span>${cap(t('to'))}</span><input type="date" id="rt" value="${R.to}"></label>
     </div>
   </div>
-  <div class="seg mx" style="margin-top:12px">${[['all', 'all'], ['income', 'income'], ['expense', 'expenses']].map(([k, l]) =>
+  <div class="seg mx s4" style="margin-top:12px">${[['all', 'all'], ['income', 'income'], ['expense', 'expenses'], ['general', 'general']].map(([k, l]) =>
     `<button data-act="rtype" data-v="${k}" class="${k} ${R.type === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
   ${!ok ? `<p class="hint">${t('badRange')}</p>` : `
   <div class="card box">
     ${R.type !== 'expense' ? `<div class="tot"><span>${t('income')}</span><b class="amt income">${money(s.i)}</b></div>` : ''}
     ${R.type !== 'income' ? `<div class="tot"><span>${t('expenses')}</span><b>${money(s.e)}</b></div>` : ''}
-    ${R.type === 'all' ? `<div class="tot net"><span>${t('net')}</span><b><span class="num">${(s.i - s.e < 0 ? '−' : '') + nf.format(Math.abs(s.i - s.e))}</span> ${esc(cur())}</b></div>` : ''}
+    ${all ? `<div class="tot net"><span>${t('net')}</span><b><span class="num">${(s.i - s.e < 0 ? '−' : '') + nf.format(Math.abs(s.i - s.e))}</span> ${esc(cur())}</b></div>` : ''}
     <div class="tot"><span>${t('count')}</span><b class="num">${list.length}</b></div>
   </div>
+  ${R.type === 'general' ? debtsBox(s) : ''}
   ${list.length ? '' : `<p class="hint">${t('noData')}</p>`}
   ${R.type !== 'income' ? donut(list, 'expense', s.e) : ''}
   ${R.type !== 'expense' ? donut(list, 'income', s.i) : ''}
@@ -716,7 +741,7 @@ function renderReports() {
 
 async function exportReport(format) {
   R.busy = format; renderReports();
-  const keys = ['rTitleAll','rTitleIncome','rTitleExpense','period','from','to','count','totalIncome','totalExpense','net','category','type','total','share','date','noteH','amount','none','incomeOne','expenseOne','fileAll','fileIncome','fileExpense'];
+  const keys = ['rTitleAll','rTitleIncome','rTitleExpense','period','from','to','count','totalIncome','totalExpense','net','category','type','total','share','date','noteH','amount','none','incomeOne','expenseOne','fileAll','fileIncome','fileExpense','rTitleGeneral','fileGeneral','debtsH','lentOut','owedOut','borrowedOut','position','person','paidH','restH','dirLent','dirOwed','dirBorrowed'];
   const lab = {}; keys.forEach(k => lab[k] = t(k));
   const cn = {}; S.cats.forEach(c => cn[c.name] = catLabel(c.name));
   try {
@@ -777,14 +802,14 @@ const av = n => `<span class="av" style="--c:${avColor(n)}">${esc(initials(n))}<
 function renderDebts() {
   const open = dir => S.debts.filter(d => d.dir === dir && plan(d).rest > 0);
   const tot = dir => open(dir).reduce((s, d) => s + plan(d).rest, 0);
-  const me = tot('lent'), i = tot('borrowed'), share = me + i ? me / (me + i) * 100 : 50;
+  const me = tot('lent') + tot('owed'), i = tot('borrowed'), share = me + i ? me / (me + i) * 100 : 50;
   const due = dueList();
   const list = (D.f === 'done' ? S.debts.filter(d => plan(d).rest <= 0) : open(D.f))
     .map(d => ({ d, p: plan(d) }))
     .sort((a, b) => (a.p.next ? a.p.next.date : '9') .localeCompare(b.p.next ? b.p.next.date : '9') || b.d.date.localeCompare(a.d.date));
   $('#view').innerHTML = header(t('debts')) + `
   <section class="ledger card">
-    <div class="side lent"><small>${t('owedMe')}</small><b>${money(r2(me))}</b><span>${t('openN', { n: open('lent').length })}</span></div>
+    <div class="side lent"><small>${t('owedMe')}</small><b>${money(r2(me))}</b><span>${t('openN', { n: open('lent').length + open('owed').length })}</span></div>
     <div class="side borrowed"><small>${t('iOwe')}</small><b>${money(r2(i))}</b><span>${t('openN', { n: open('borrowed').length })}</span></div>
     <div class="scale" aria-hidden="true"><i style="width:${share.toFixed(1)}%"></i></div>
   </section>
@@ -792,8 +817,8 @@ function renderDebts() {
     <button class="tx" data-act="dopen" data-v="${esc(d.id)}">${av(d.person)}
       <span class="t"><b>${esc(d.person)}</b><span>${d.inst > 1 ? t('instK', { k: i.k, n: d.inst }) + ' · ' : ''}${fmtD(i.date)}</span></span>
       <span class="end"><b class="amt ${d.dir} num">${nf.format(i.left)}</b><em class="chip ${k}">${l}</em></span></button>`; }).join('')}</div>` : ''}
-  <div class="seg mx" style="margin-top:18px">${[['lent', 'owedMe'], ['borrowed', 'iOwe'], ['done', 'settled']].map(([k, l]) =>
-    `<button data-act="dfilter" data-v="${k}" class="${k === 'lent' ? 'income' : k === 'borrowed' ? 'expense' : ''} ${D.f === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
+  <div class="seg mx s4" style="margin-top:18px">${[['lent', 'segLent'], ['owed', 'segOwed'], ['borrowed', 'segBorrowed'], ['done', 'settled']].map(([k, l]) =>
+    `<button data-act="dfilter" data-v="${k}" class="${k} ${D.f === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
   ${list.length ? `<div class="card group" style="margin-top:12px">${list.map(({ d, p }) => { const s = p.next && status(p.next); return `
     <button class="tx" data-act="dopen" data-v="${esc(d.id)}">${av(d.person)}
       <span class="t"><b>${esc(d.person)}</b><span>${p.rest <= 0 ? t('fullyPaid') : s ? s[1] : esc(d.note) || fmtD(d.date)}</span>
@@ -803,7 +828,7 @@ function renderDebts() {
 }
 
 function openDebtForm(d) {
-  DF = d ? { ...d, amount: String(d.amount) } : { id: null, dir: D.f === 'borrowed' ? 'borrowed' : 'lent', person: '', amount: '', date: today(), due: '', inst: 1, note: '' };
+  DF = d ? { ...d, amount: String(d.amount) } : { id: null, dir: D.f === 'done' ? 'lent' : D.f, person: '', amount: '', date: today(), due: '', inst: 1, note: '' };
   renderDebtForm(); openSheet();
 }
 function debtPreview() {
@@ -817,11 +842,11 @@ function renderDebtForm() {
     <div class="grab"></div>
     <div class="shh"><h2>${t(DF.id ? 'editDebt' : 'newDebt')}</h2><button class="ib" data-act="close" aria-label="${t('close')}">${ic('x')}</button></div>
     <div class="mid" style="padding:4px 16px 20px">
-      <div class="seg">
-        <button data-act="ddir" data-v="lent" class="income ${DF.dir === 'lent' ? 'on' : ''}">${ic('arrow-up-right')}${t('lentF')}</button>
-        <button data-act="ddir" data-v="borrowed" class="expense ${DF.dir === 'borrowed' ? 'on' : ''}">${ic('arrow-down-left')}${t('borrowedF')}</button></div>
+      <div class="seg s3">${[['lent', 'lentF'], ['owed', 'owedF'], ['borrowed', 'borrowedF']].map(([k, l]) =>
+        `<button data-act="ddir" data-v="${k}" class="${k} ${DF.dir === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
+      ${DF.dir === 'owed' ? `<p class="hint start">${t('autoIncome')}</p>` : ''}
       <label class="bigamt ${DF.dir}"><input id="dAmt" inputmode="decimal" placeholder="0" value="${esc(DF.amount)}" aria-label="${t('amount')}"><small>${esc(cur())}</small></label>
-      <label class="fld">${ic('user-round')}<input id="dPerson" list="people" maxlength="60" placeholder="${t('person')}" value="${esc(DF.person)}" autocomplete="off"></label>
+      <label class="fld">${ic('user-round')}<input id="dPerson" list="people" maxlength="60" placeholder="${t(DF.dir === 'owed' ? 'personPh' : 'person')}" value="${esc(DF.person)}" autocomplete="off"></label>
       <datalist id="people">${people.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
       <div class="two">
         <label class="fld col"><span>${t('debtDate')}</span><input id="dDate" type="date" value="${esc(DF.date)}"></label>
@@ -856,7 +881,7 @@ function renderDebt() {
   const nx = p.next, after = nx && parse(nx.date);
   if (after) after.setDate(after.getDate() + 1);
   // حدث ليوم كامل في Google Calendar، بتاريخ القسط القادم
-  const cal = nx && 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t(d.dir === 'lent' ? 'calLent' : 'calBorrowed', { p: d.person }) + ' (' + nf.format(nx.left) + ' ' + cur() + ')')
+  const cal = nx && 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t({ lent: 'calLent', owed: 'calOwed', borrowed: 'calBorrowed' }[d.dir], { p: d.person }) + ' (' + nf.format(nx.left) + ' ' + cur() + ')')
     + '&dates=' + nx.date.replace(/-/g, '') + '/' + iso(after).replace(/-/g, '');
   sheet.innerHTML = `
     <div class="grab"></div>
@@ -865,15 +890,15 @@ function renderDebt() {
       <button class="ib" data-act="close" aria-label="${t('close')}">${ic('x')}</button></div>
     <div class="mid" style="padding:4px 16px 24px">
       <div class="dhero ${d.dir}">
-        <small>${p.rest > 0 ? t(d.dir === 'lent' ? 'restMe' : 'restI') : t('fullyPaid')}</small>
+        <small>${p.rest > 0 ? t({ lent: 'restMe', owed: 'restOwed', borrowed: 'restI' }[d.dir]) : t('fullyPaid')}</small>
         <div class="big"><span class="num">${nf.format(p.rest > 0 ? p.rest : d.amount)}</span><i>${esc(cur())}</i></div>
         <div class="prog ${d.dir}"><i style="width:${(p.paid / d.amount * 100).toFixed(1)}%"></i></div>
-        <div class="meta"><span>${t('paidOf', { a: money(p.paid), b: money(d.amount) })}</span><span>${t(d.dir === 'lent' ? 'lentF' : 'borrowedF')} · ${fmtD(d.date)}</span></div>
+        <div class="meta"><span>${t('paidOf', { a: money(p.paid), b: money(d.amount) })}</span><span>${t(d.dir + 'F')} · ${fmtD(d.date)}</span></div>
         ${d.note ? `<p class="dn">${esc(d.note)}</p>` : ''}
       </div>
       ${p.rest > 0 ? `<div class="acts">
-        <button class="btn" data-act="payform">${ic('hand-coins')}${t('addPay')}</button>
-        ${d.dir === 'lent' ? `<button class="btn ghost" data-act="dremind">${ic('message-circle')}${t('remind')}</button>` : ''}
+        <button class="btn" data-act="payform">${ic('hand-coins')}${t(d.dir === 'owed' ? 'collect' : 'addPay')}</button>
+        ${d.dir !== 'borrowed' ? `<button class="btn ghost" data-act="dremind">${ic('message-circle')}${t('remind')}</button>` : ''}
         ${cal ? `<a class="btn ghost" href="${esc(cal)}" target="_blank" rel="noopener">${ic('calendar-plus')}${t('calendar')}</a>` : ''}
       </div>` : ''}
       ${DV.pay ? `<div class="payf card">
@@ -888,7 +913,7 @@ function renderDebt() {
           <span class="num">${nf.format(i.amount)}</span></li>`; }).join('')}</ol></div>` : ''}
       <div class="grp flush"><h3>${t('payments')}</h3>
         ${pays.length ? `<div class="rows">${pays.map(x => `
-          <div class="rl"><span class="tile sm" style="--c:${d.dir === 'lent' ? '#0FA37A' : '#E5486A'}">${ic('circle-check')}</span>
+          <div class="rl"><span class="tile sm" style="--c:${{ lent: '#0FA37A', owed: '#6E5BF2', borrowed: '#E5486A' }[d.dir]}">${ic('circle-check')}</span>
             <span class="x"><b class="num">${nf.format(x.amount)}</b> <small>${fmtD(x.date)}${x.note ? ' · ' + esc(x.note) : ''}</small></span>
             ${DV.arm === x.id ? `<button class="ib del arm" data-act="paydel" data-v="${esc(x.id)}">${ic('trash-2')}${t('confirmDel')}</button>`
               : `<button class="trash" data-act="paydel" data-v="${esc(x.id)}" aria-label="${t('del')}">${ic('trash-2')}</button>`}</div>`).join('')}</div>`
@@ -901,9 +926,18 @@ function savePay() {
   const amount = r2(Number($('#pAmt').value.replace(',', '.')));
   if (!(amount > 0)) return shake($('#pAmt').parentNode);
   if (amount > rest + 0.001) { shake($('#pAmt').parentNode); return toast(t('tooMuch'), true); }
-  run('savePay', { id: uid(), debt: d.id, date: $('#pDate').value || today(), amount, note: $('#pNote').value.trim() });
-  DV.pay = null; renderDebt(); toast(t('paySaved'));
+  const pay = { id: uid(), debt: d.id, date: $('#pDate').value || today(), amount, note: $('#pNote').value.trim() };
+  run('savePay', pay);
+  if (d.dir === 'owed') run('saveTx', incomeOf(d, pay));
+  DV.pay = null; renderDebt(); toast(t(d.dir === 'owed' ? 'collected' : 'paySaved'));
 }
+// استخلاص المستحقات يُسجَّل مدخولا مرتبطا بالدفعة (نفس المعرف + i) حتى يُحذف معها
+function incomeOf(d, pay) {
+  const name = L.ar.catOwed;
+  if (!S.cats.some(c => c.type === 'income' && c.name === name)) run('addCat', { type: 'income', name, icon: 'hand-coins', color: '#6E5BF2' });
+  return { id: pay.id + '-i', date: pay.date, type: 'income', amount: pay.amount, category: name, note: d.person + (pay.note ? ' · ' + pay.note : '') };
+}
+const linkedTx = (d, pays) => d.dir === 'owed' ? pays.map(p => p.id + '-i').filter(id => S.tx.some(x => x.id === id)) : [];
 // تذكير ودي عبر واتساب أو أي تطبيق مراسلة في الهاتف
 async function remindPerson() {
   const d = S.debts.find(x => x.id === DV.id), p = plan(d), nx = p.next;
@@ -1077,15 +1111,15 @@ const ACT = {
   paysave: savePay,
   paydel: v => {
     if (DV.arm !== v) { DV.arm = v; return renderDebt(); }
-    const x = S.pays.find(y => y.id === v);
-    DV.arm = null; run('deletePay', v); renderDebt();
-    toast(t('payDeleted'), false, { label: t('undo'), fn: () => { run('savePay', x); if (DV) renderDebt(); } });
+    const x = S.pays.find(y => y.id === v), d = S.debts.find(y => y.id === x.debt), tx = linkedTx(d, [x]).map(id => S.tx.find(y => y.id === id));
+    DV.arm = null; run('deletePay', v); tx.forEach(y => run('deleteTx', y.id)); renderDebt();
+    toast(t('payDeleted'), false, { label: t('undo'), fn: () => { run('savePay', x); tx.forEach(y => run('saveTx', y)); if (DV) renderDebt(); } });
   },
   ddel: () => {
     if (!DV.del) { DV.del = true; return renderDebt(); }
-    const d = S.debts.find(x => x.id === DV.id), ps = S.pays.filter(p => p.debt === d.id);
-    closeSheet(); run('deleteDebt', d.id);
-    toast(t('debtDeleted'), false, { label: t('undo'), fn: () => { run('saveDebt', d); ps.forEach(p => run('savePay', p)); } });
+    const d = S.debts.find(x => x.id === DV.id), ps = S.pays.filter(p => p.debt === d.id), tx = linkedTx(d, ps).map(id => S.tx.find(y => y.id === id));
+    closeSheet(); run('deleteDebt', d.id); tx.forEach(y => run('deleteTx', y.id));
+    toast(t('debtDeleted'), false, { label: t('undo'), fn: () => { run('saveDebt', d); ps.forEach(p => run('savePay', p)); tx.forEach(y => run('saveTx', y)); } });
   },
   dremind: remindPerson
 };
@@ -1122,7 +1156,8 @@ const Demo = {
         { id: uid(), dir: 'lent', person: 'كريم بناني', amount: 3000, date: d(-75), due: d(-45), inst: 6, note: 'إصلاح السيارة' },
         { id: uid(), dir: 'lent', person: 'سلمى العلوي', amount: 500, date: d(-12), due: d(2), inst: 1, note: '' },
         { id: uid(), dir: 'borrowed', person: 'خالد', amount: 1200, date: d(-20), due: d(10), inst: 1, note: 'سلف للكراء' },
-        { id: uid(), dir: 'lent', person: 'يوسف', amount: 800, date: d(-90), due: d(-60), inst: 1, note: '' }
+        { id: uid(), dir: 'lent', person: 'يوسف', amount: 800, date: d(-90), due: d(-60), inst: 1, note: '' },
+        { id: uid(), dir: 'owed', person: 'مكتب الدراسات', amount: 4500, date: d(-20), due: d(15), inst: 1, note: 'ترجمة تقرير' }
       ];
       S.pays = [
         { id: uid(), debt: S.debts[0].id, date: d(-44), amount: 500, note: '' },
