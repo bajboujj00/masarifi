@@ -1236,7 +1236,8 @@ async function authSubmit(e) {
     if (m === 'login') return signedIn(await pub('login', { email, password: pw }));
     if (m === 'code') return signedIn(await pub('verify', { email, code: v('aCode') }));
     if (m === 'reset') return signedIn(await pub('reset', { email, code: v('aCode'), password: pw }));
-    await pub(m === 'signup' ? 'signup' : 'forgot', m === 'signup' ? { email, name: v('aName'), password: pw } : { email });
+    const r = await pub(m === 'signup' ? 'signup' : 'forgot', m === 'signup' ? { email, name: v('aName'), password: pw } : { email });
+    if (r && r.s) return signedIn(r); // بريد موافق عليه مسبقا: دخول مباشر بلا رمز
     A.email = email; A.mode = m === 'signup' ? 'code' : 'reset'; A.err = ''; renderAuth();
     $('#aCode').focus();
   } catch (x) {
