@@ -152,6 +152,10 @@ button{border:0;background:none;cursor:pointer;padding:0}
 .rl.adm{align-items:flex-start}.rl.adm .x{min-width:0;overflow-wrap:anywhere}.rl.adm>button,.rl.adm>small{margin-top:2px}
 .ib.on{color:#fff;background:#16A34A}.nw{white-space:nowrap}.amt i{font-style:normal}.amt .in{color:var(--in)}.amt .out{color:var(--out)}
 .tag{background:var(--acc-soft);color:var(--acc)!important;border-radius:8px;padding:2px 8px}
+.code{letter-spacing:.08em;font-family:ui-monospace,Menlo,Consolas,monospace}.tag.st-used{background:#16A34A1f;color:#16A34A!important}.tag.st-off,.tag.st-expired{background:#64748B1f;color:#64748B!important}
+.grp>.btn,.g2b .btn{display:flex;align-items:center;justify-content:center;gap:8px}.grp>.btn{margin:0 0 10px}.invnew{margin:0 0 12px;padding:12px;display:grid;gap:10px}.invnew .hint{margin:0}
+.invlink{width:100%;font:inherit;font-size:13px;direction:ltr;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit}
+.g2b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2b .btn{margin:0}.rl.adm>.amt{margin-top:2px;white-space:nowrap}
 .log .rl{padding:9px 14px}.log .x{font-size:13.5px}.log small.good{color:#16A34A}.log small.bad{color:var(--out)}
 .fields .note{flex:1}
 .fields .date{flex:none;width:158px}
@@ -362,12 +366,12 @@ Object.assign(L.en, { search:'Search', searchPh:'Notes, categories, amounts', re
 Object.assign(L.ar, { debts:'الديون', owedMe:'لي عند الناس', iOwe:'عليّ للناس', lentF:'أقرضتُ (لي)', borrowedF:'اقترضتُ (عليّ)', openN:'{n} مفتوح', settled:'مسددة', dueSoon:'مستحقات قريبة', newDebt:'دين جديد', editDebt:'تعديل الدين', person:'اسم الشخص', debtDate:'تاريخ الدين', firstDue:'تاريخ الاستحقاق', instN:'عدد الأقساط الشهرية', instPrev:'{n} أقساط شهرية × {a}، أولها في {d}', duePrev:'يُستحق في {d}', noDuePrev:'بدون تاريخ استحقاق: لن يظهر في التذكير', restMe:'المتبقي لك', restI:'المتبقي عليك', paidOf:'سُدد {a} من {b}', schedule:'جدول الأقساط', payments:'الدفعات', noPays:'لم تُسجل أي دفعة بعد.', addPay:'تسجيل دفعة', savePay:'حفظ الدفعة', paySaved:'تم تسجيل الدفعة', payDeleted:'تم حذف الدفعة', debtSaved:'تم حفظ الدين', debtDeleted:'تم حذف الدين', delDebt:'حذف الدين وكل دفعاته', remind:'تذكير الشخص', calendar:'إلى التقويم', stPaid:'مسدد', stPart:'جزئي', stLate:'متأخر {n} يوم', stToday:'يُستحق اليوم', stIn:'بعد {n} يوم', instK:'القسط {k} من {n}', fullyPaid:'مسدد بالكامل', noDebtsT:'لا توجد ديون هنا', noDebtsB:'اضغط + لتسجيل ما أقرضته أو اقترضته.', needPerson:'اكتب اسم الشخص', needDue:'حدد تاريخ الاستحقاق لتقسيم المبلغ', tooMuch:'المبلغ أكبر من المتبقي', dueAlert:'{n} مستحقات تحتاج انتباهك', remindMsg:'مرحبا {p}، تذكير ودي بخصوص مبلغ {a} المستحق بتاريخ {d}. شكرا لك.', calLent:'استرجاع دين من {p}', calBorrowed:'سداد دين لـ {p}', edit:'تعديل', ofT:'من {a}', leftA:'بقي {a}', owedF:'مستحق لي (عمل)', segLent:'سلفاتي', segOwed:'مستحقاتي', segBorrowed:'ديون عليّ', collect:'تسجيل استخلاص', collected:'تم الاستخلاص وسُجل كمدخول', autoIncome:'كل استخلاص يُسجَّل تلقائيا كمدخول في فئة «مستحقات».', restOwed:'لم يُستخلص بعد', calOwed:'استخلاص مستحقات من {p}', catOwed:'مستحقات', general:'تقرير عام', rTitleGeneral:'التقرير العام', fileGeneral:'تقرير-عام', debtsH:'الديون والمستحقات في نهاية الفترة', lentOut:'سلفات لي لم تُسترجع', owedOut:'مستحقات لي لم تُستخلص', borrowedOut:'ديون عليّ لم تُسدد', position:'الوضعية الإجمالية (الرصيد + ما لي − ما عليّ)', paidH:'المسدد', restH:'المتبقي', dirLent:'سلف', dirOwed:'مستحقات', dirBorrowed:'دين عليّ', personPh:'الاسم أو الجهة' });
 Object.assign(L.fr, { debts:'Dettes', owedMe:'On me doit', iOwe:'Je dois', lentF:'J’ai prêté', borrowedF:'J’ai emprunté', openN:'{n} en cours', settled:'Soldées', dueSoon:'Échéances proches', newDebt:'Nouvelle dette', editDebt:'Modifier la dette', person:'Nom de la personne', debtDate:'Date', firstDue:'Échéance', instN:'Nombre de mensualités', instPrev:'{n} mensualités × {a}, la première le {d}', duePrev:'À rembourser le {d}', noDuePrev:'Sans échéance : pas de rappel', restMe:'Reste à recevoir', restI:'Reste à payer', paidOf:'{a} remboursé sur {b}', schedule:'Échéancier', payments:'Paiements', noPays:'Aucun paiement pour l’instant.', addPay:'Ajouter un paiement', savePay:'Enregistrer le paiement', paySaved:'Paiement enregistré', payDeleted:'Paiement supprimé', debtSaved:'Dette enregistrée', debtDeleted:'Dette supprimée', delDebt:'Supprimer la dette et ses paiements', remind:'Relancer', calendar:'Agenda', stPaid:'Payé', stPart:'Partiel', stLate:'{n} j de retard', stToday:'Aujourd’hui', stIn:'Dans {n} j', instK:'Mensualité {k} sur {n}', fullyPaid:'Entièrement remboursé', noDebtsT:'Aucune dette ici', noDebtsB:'Touchez + pour noter un prêt ou un emprunt.', needPerson:'Saisissez le nom', needDue:'Indiquez l’échéance pour étaler le montant', tooMuch:'Montant supérieur au reste', dueAlert:'{n} échéance(s) à surveiller', remindMsg:'Bonjour {p}, petit rappel concernant {a} à régler le {d}. Merci.', calLent:'Récupérer le prêt de {p}', calBorrowed:'Rembourser {p}', edit:'Modifier', ofT:'sur {a}', leftA:'reste {a}', owedF:'À encaisser', segLent:'Prêts', segOwed:'À encaisser', segBorrowed:'Je dois', collect:'Encaisser', collected:'Encaissé et ajouté aux revenus', autoIncome:'Chaque encaissement est ajouté aux revenus (catégorie « مستحقات »).', restOwed:'Reste à encaisser', calOwed:'Encaisser auprès de {p}', catOwed:'مستحقات', general:'Rapport global', rTitleGeneral:'Rapport global', fileGeneral:'rapport-global', debtsH:'Dettes et créances en fin de période', lentOut:'Prêts non remboursés', owedOut:'Créances non encaissées', borrowedOut:'Dettes à rembourser', position:'Situation globale (solde + créances − dettes)', paidH:'Payé', restH:'Reste', dirLent:'Prêt', dirOwed:'Créance', dirBorrowed:'Dette', personPh:'Nom ou organisme' });
 Object.assign(L.en, { debts:'Debts', owedMe:'Owed to me', iOwe:'I owe', lentF:'I lent', borrowedF:'I borrowed', openN:'{n} open', settled:'Settled', dueSoon:'Coming due', newDebt:'New debt', editDebt:'Edit debt', person:'Person’s name', debtDate:'Date', firstDue:'Due date', instN:'Monthly installments', instPrev:'{n} monthly installments × {a}, first on {d}', duePrev:'Due on {d}', noDuePrev:'No due date: no reminders', restMe:'Left to receive', restI:'Left to pay', paidOf:'{a} repaid of {b}', schedule:'Schedule', payments:'Payments', noPays:'No payments yet.', addPay:'Record payment', savePay:'Save payment', paySaved:'Payment saved', payDeleted:'Payment deleted', debtSaved:'Debt saved', debtDeleted:'Debt deleted', delDebt:'Delete debt and its payments', remind:'Remind', calendar:'Calendar', stPaid:'Paid', stPart:'Partly paid', stLate:'{n} d late', stToday:'Due today', stIn:'In {n} d', instK:'Installment {k} of {n}', fullyPaid:'Fully repaid', noDebtsT:'No debts here', noDebtsB:'Tap + to record money you lent or borrowed.', needPerson:'Enter the person’s name', needDue:'Set a due date to split the amount', tooMuch:'More than what is left', dueAlert:'{n} payment(s) need attention', remindMsg:'Hi {p}, a friendly reminder about {a} due on {d}. Thank you.', calLent:'Collect debt from {p}', calBorrowed:'Repay {p}', edit:'Edit', ofT:'of {a}', leftA:'{a} left', owedF:'Receivable', segLent:'Lent', segOwed:'Receivable', segBorrowed:'I owe', collect:'Record collection', collected:'Collected and added to income', autoIncome:'Each collection is added to income (category “مستحقات”).', restOwed:'Not collected yet', calOwed:'Collect from {p}', catOwed:'مستحقات', general:'Overall report', rTitleGeneral:'Overall report', fileGeneral:'overall-report', debtsH:'Debts and receivables at period end', lentOut:'Loans not repaid', owedOut:'Receivables not collected', borrowedOut:'Debts I still owe', position:'Overall position (balance + owed to me − I owe)', paidH:'Paid', restH:'Left', dirLent:'Loan', dirOwed:'Receivable', dirBorrowed:'I owe', personPh:'Name or organisation' });
-Object.assign(L.ar, {signin:"تسجيل الدخول",signupT:"إنشاء حساب",email:"البريد الإلكتروني",fullName:"الاسم الكامل",password:"كلمة السر",pwHint:"8 أحرف على الأقل",createAcc:"إنشاء الحساب",codeT:"تأكيد البريد",codeSent:"أرسلنا رمزا من 6 أرقام إلى {e}. إن لم يصل، تحقق من مجلد Spam.",codePh:"رمز من 6 أرقام",confirm:"تأكيد",resend:"إعادة إرسال الرمز",resent:"إن كان الطلب صالحا، وصلك رمز جديد",forgot:"نسيت كلمة السر؟",resetT:"تغيير كلمة السر",resetB:"أدخل بريدك وسنرسل لك رمزا لتغيير كلمة السر.",sendCode:"إرسال الرمز",newPw:"كلمة السر الجديدة",savePw:"حفظ وتسجيل الدخول",backLogin:"الرجوع إلى تسجيل الدخول",tagline:"سجّل مداخيلك ومصاريفك وديونك في ثوان.",privacy:"بياناتك خاصة بحسابك، ولا يراها أي مستخدم آخر.",errBadLogin:"البريد أو كلمة السر غير صحيحة",errCode:"الرمز غير صحيح",errCodeExp:"انتهت صلاحية الرمز. اطلب رمزا جديدا.",errLimit:"محاولات كثيرة. أعد المحاولة بعد 15 دقيقة.",errMail:"تعذر إرسال البريد اليوم. أعد المحاولة غدا.",errEmail:"البريد الإلكتروني غير صحيح",errName:"اكتب اسمك الكامل",errPw:"كلمة السر: 8 أحرف على الأقل",errNet:"تعذر الاتصال. تحقق من الإنترنت.",account:"الحساب",logout:"تسجيل الخروج",remindMail:"تذكير الديون بالبريد",expired:"انتهت الجلسة: سجّل الدخول من جديد",importT:"بياناتك من النسخة السابقة",importB:"اضغط لنقلها إلى حسابك",importing:"جار النقل…",imported:"تم نقل {n} عملية إلى حسابك",importFail:"تعذر النقل. أعد المحاولة.",unsent:"عمليات لم تُرسل بعد: اتصل بالإنترنت أولا",wait:"لحظة…",showPw:"إظهار كلمة السر",pendT:"حسابك قيد المراجعة",pendB:"سيُفعَّل حسابك قريبا، وستصلك رسالة على بريدك عند التفعيل. بعدها سجّل الدخول بنفس البريد وكلمة السر.",
-admin:"لوحة التحكم",admUsers:"حسابات مفعلة",admPend:"قيد المراجعة",admOps:"عمليات مسجلة",admMail:"رسائل متبقية اليوم",admWaiting:"في انتظار التفعيل",admNone:"لا توجد طلبات جديدة",admAll:"الحسابات",admLog:"آخر الأحداث",
+Object.assign(L.ar, {signin:"تسجيل الدخول",signupT:"إنشاء حساب",email:"البريد الإلكتروني",fullName:"الاسم الكامل",password:"كلمة السر",pwHint:"8 أحرف على الأقل",createAcc:"إنشاء الحساب",codeT:"تأكيد البريد",codeSent:"أرسلنا رمزا من 6 أرقام إلى {e}. إن لم يصل، تحقق من مجلد Spam.",codePh:"رمز من 6 أرقام",confirm:"تأكيد",resend:"إعادة إرسال الرمز",resent:"إن كان الطلب صالحا، وصلك رمز جديد",forgot:"نسيت كلمة السر؟",resetT:"تغيير كلمة السر",resetB:"أدخل بريدك وسنرسل لك رمزا لتغيير كلمة السر.",sendCode:"إرسال الرمز",newPw:"كلمة السر الجديدة",savePw:"حفظ وتسجيل الدخول",backLogin:"الرجوع إلى تسجيل الدخول",tagline:"سجّل مداخيلك ومصاريفك وديونك في ثوان.",privacy:"بياناتك خاصة بحسابك، ولا يراها أي مستخدم آخر.",errBadLogin:"البريد أو كلمة السر غير صحيحة",errCode:"الرمز غير صحيح",errCodeExp:"انتهت صلاحية الرمز. اطلب رمزا جديدا.",errLimit:"محاولات كثيرة. أعد المحاولة بعد 15 دقيقة.",errMail:"تعذر إرسال البريد اليوم. أعد المحاولة غدا.",errEmail:"البريد الإلكتروني غير صحيح",errName:"اكتب اسمك الكامل",errPw:"كلمة السر: 8 أحرف على الأقل",errNet:"تعذر الاتصال. تحقق من الإنترنت.",account:"الحساب",logout:"تسجيل الخروج",remindMail:"تذكير الديون بالبريد",expired:"انتهت الجلسة: سجّل الدخول من جديد",importT:"بياناتك من النسخة السابقة",importB:"اضغط لنقلها إلى حسابك",importing:"جار النقل…",imported:"تم نقل {n} عملية إلى حسابك",importFail:"تعذر النقل. أعد المحاولة.",unsent:"عمليات لم تُرسل بعد: اتصل بالإنترنت أولا",wait:"لحظة…",showPw:"إظهار كلمة السر",pendT:"حسابك قيد المراجعة",pendB:"سيُفعَّل حسابك قريبا، وستصلك رسالة على بريدك عند التفعيل. بعدها سجّل الدخول بنفس البريد وكلمة السر.",invCode:"رمز الدعوة",errInv:"رمز الدعوة غير صالح أو سبق استعماله",
+admin:"لوحة التحكم",admUsers:"حسابات مفعلة",admPend:"موقوفة",admOps:"عمليات مسجلة",admMail:"رسائل متبقية اليوم",admWaiting:"حسابات موقوفة",admNone:"لا توجد حسابات موقوفة",admInv:"الدعوات",admNewInv:"دعوة جديدة",invOpen:"متاحة",invUsed:"استُعملت",invOff:"ملغاة",invExp:"انتهت",invUntil:"صالحة حتى {d}",invCopy:"نسخ",invShare:"مشاركة",invCopied:"تم نسخ الرابط",invRevoke:"إلغاء الدعوة",invNone:"لا توجد دعوات بعد",invHint:"أرسل الرابط للشخص: يفتحه، يكتب اسمه وبريده، ويؤكد بالرمز الذي يصله. الدعوة لشخص واحد، صالحة 7 أيام.",invMsg:"دعوة للانضمام إلى مصاريفي:\n{l}\nرمز الدعوة: {c}",admFeed:"آخر العمليات",admView:"عرض العمليات",admTx:"المعاملات",admNoTx:"لا توجد عمليات",feedPay:"دفعة",admAll:"الحسابات",admLog:"آخر الأحداث",
 admOn:"تفعيل",admOff:"إيقاف",admYou:"أنت",admOpsN:"{n} عملية",admDebtsN:"{n} دين",admLast:"آخر نشاط {d}",admNever:"لا نشاط بعد",admSince:"سجّل {d}",admDone:"تم",admDel:"تأكيد الحذف",
 admInc:"مجموع المداخيل",admExp:"مجموع المصاريف",admDelWarn:"يُحذف الحساب وكل بياناته نهائيا.",admLoad:"جار التحميل…",admFail:"تعذر التحميل. أعد المحاولة."});
-Object.assign(L.fr, {signin:"Se connecter",signupT:"Créer un compte",email:"E-mail",fullName:"Nom complet",password:"Mot de passe",pwHint:"8 caractères minimum",createAcc:"Créer le compte",codeT:"Confirmer l’e-mail",codeSent:"Un code à 6 chiffres a été envoyé à {e}. Pensez à vérifier les spams.",codePh:"Code à 6 chiffres",confirm:"Confirmer",resend:"Renvoyer le code",resent:"Si la demande est valide, un nouveau code a été envoyé",forgot:"Mot de passe oublié ?",resetT:"Nouveau mot de passe",resetB:"Saisissez votre e-mail pour recevoir un code.",sendCode:"Envoyer le code",newPw:"Nouveau mot de passe",savePw:"Enregistrer et se connecter",backLogin:"Retour à la connexion",tagline:"Revenus, dépenses et dettes notés en quelques secondes.",privacy:"Vos données sont liées à votre compte : aucun autre utilisateur ne les voit.",errBadLogin:"E-mail ou mot de passe incorrect",errCode:"Code incorrect",errCodeExp:"Code expiré. Demandez-en un nouveau.",errLimit:"Trop de tentatives. Réessayez dans 15 minutes.",errMail:"Envoi d’e-mail impossible aujourd’hui. Réessayez demain.",errEmail:"E-mail invalide",errName:"Saisissez votre nom complet",errPw:"Mot de passe : 8 caractères minimum",errNet:"Connexion impossible. Vérifiez internet.",account:"Compte",logout:"Se déconnecter",remindMail:"Rappels de dettes par e-mail",expired:"Session expirée : reconnectez-vous",importT:"Vos données de l’ancienne version",importB:"Touchez pour les transférer sur votre compte",importing:"Transfert…",imported:"{n} opération(s) transférée(s)",importFail:"Échec du transfert. Réessayez.",unsent:"Opérations non envoyées : connectez-vous à internet d’abord",wait:"Un instant…",showPw:"Afficher le mot de passe",pendT:"Votre compte est en cours de vérification",pendB:"Il sera activé bientôt et vous recevrez un e-mail. Connectez-vous ensuite avec le même e-mail et mot de passe."});
-Object.assign(L.en, {signin:"Sign in",signupT:"Create account",email:"Email",fullName:"Full name",password:"Password",pwHint:"At least 8 characters",createAcc:"Create account",codeT:"Confirm your email",codeSent:"We sent a 6-digit code to {e}. Check your spam folder if it does not arrive.",codePh:"6-digit code",confirm:"Confirm",resend:"Resend code",resent:"If the request is valid, a new code is on its way",forgot:"Forgot password?",resetT:"Reset password",resetB:"Enter your email and we will send you a code.",sendCode:"Send code",newPw:"New password",savePw:"Save and sign in",backLogin:"Back to sign in",tagline:"Track income, expenses and debts in seconds.",privacy:"Your data belongs to your account: no other user can see it.",errBadLogin:"Wrong email or password",errCode:"Wrong code",errCodeExp:"The code expired. Ask for a new one.",errLimit:"Too many attempts. Try again in 15 minutes.",errMail:"Cannot send email today. Try again tomorrow.",errEmail:"Invalid email",errName:"Enter your full name",errPw:"Password: at least 8 characters",errNet:"Cannot connect. Check your internet.",account:"Account",logout:"Sign out",remindMail:"Debt reminders by email",expired:"Session expired: please sign in again",importT:"Your data from the previous version",importB:"Tap to move it to your account",importing:"Moving…",imported:"{n} transaction(s) moved to your account",importFail:"Could not move the data. Try again.",unsent:"Unsent changes: connect to the internet first",wait:"One moment…",showPw:"Show password",pendT:"Your account is under review",pendB:"It will be activated soon and you will get an email. Then sign in with the same email and password."});
+Object.assign(L.fr, {signin:"Se connecter",signupT:"Créer un compte",email:"E-mail",fullName:"Nom complet",password:"Mot de passe",pwHint:"8 caractères minimum",createAcc:"Créer le compte",codeT:"Confirmer l’e-mail",codeSent:"Un code à 6 chiffres a été envoyé à {e}. Pensez à vérifier les spams.",codePh:"Code à 6 chiffres",confirm:"Confirmer",resend:"Renvoyer le code",resent:"Si la demande est valide, un nouveau code a été envoyé",forgot:"Mot de passe oublié ?",resetT:"Nouveau mot de passe",resetB:"Saisissez votre e-mail pour recevoir un code.",sendCode:"Envoyer le code",newPw:"Nouveau mot de passe",savePw:"Enregistrer et se connecter",backLogin:"Retour à la connexion",tagline:"Revenus, dépenses et dettes notés en quelques secondes.",privacy:"Vos données sont liées à votre compte : aucun autre utilisateur ne les voit.",errBadLogin:"E-mail ou mot de passe incorrect",errCode:"Code incorrect",errCodeExp:"Code expiré. Demandez-en un nouveau.",errLimit:"Trop de tentatives. Réessayez dans 15 minutes.",errMail:"Envoi d’e-mail impossible aujourd’hui. Réessayez demain.",errEmail:"E-mail invalide",errName:"Saisissez votre nom complet",errPw:"Mot de passe : 8 caractères minimum",errNet:"Connexion impossible. Vérifiez internet.",account:"Compte",logout:"Se déconnecter",remindMail:"Rappels de dettes par e-mail",expired:"Session expirée : reconnectez-vous",importT:"Vos données de l’ancienne version",importB:"Touchez pour les transférer sur votre compte",importing:"Transfert…",imported:"{n} opération(s) transférée(s)",importFail:"Échec du transfert. Réessayez.",unsent:"Opérations non envoyées : connectez-vous à internet d’abord",wait:"Un instant…",showPw:"Afficher le mot de passe",invCode:"Code d’invitation",errInv:"Code d’invitation invalide ou déjà utilisé",pendT:"Votre compte est en cours de vérification",pendB:"Il sera activé bientôt et vous recevrez un e-mail. Connectez-vous ensuite avec le même e-mail et mot de passe."});
+Object.assign(L.en, {signin:"Sign in",signupT:"Create account",email:"Email",fullName:"Full name",password:"Password",pwHint:"At least 8 characters",createAcc:"Create account",codeT:"Confirm your email",codeSent:"We sent a 6-digit code to {e}. Check your spam folder if it does not arrive.",codePh:"6-digit code",confirm:"Confirm",resend:"Resend code",resent:"If the request is valid, a new code is on its way",forgot:"Forgot password?",resetT:"Reset password",resetB:"Enter your email and we will send you a code.",sendCode:"Send code",newPw:"New password",savePw:"Save and sign in",backLogin:"Back to sign in",tagline:"Track income, expenses and debts in seconds.",privacy:"Your data belongs to your account: no other user can see it.",errBadLogin:"Wrong email or password",errCode:"Wrong code",errCodeExp:"The code expired. Ask for a new one.",errLimit:"Too many attempts. Try again in 15 minutes.",errMail:"Cannot send email today. Try again tomorrow.",errEmail:"Invalid email",errName:"Enter your full name",errPw:"Password: at least 8 characters",errNet:"Cannot connect. Check your internet.",account:"Account",logout:"Sign out",remindMail:"Debt reminders by email",expired:"Session expired: please sign in again",importT:"Your data from the previous version",importB:"Tap to move it to your account",importing:"Moving…",imported:"{n} transaction(s) moved to your account",importFail:"Could not move the data. Try again.",unsent:"Unsent changes: connect to the internet first",wait:"One moment…",showPw:"Show password",invCode:"Invitation code",errInv:"Invalid or already used invitation code",pendT:"Your account is under review",pendB:"It will be activated soon and you will get an email. Then sign in with the same email and password."});
 // أسماء الفئات الافتراضية بالفرنسية والإنجليزية
 const CATN = { 'وقود':['Carburant','Fuel'], 'مشتريات منزلية':['Courses','Groceries'], 'طعام ومقاهي':['Restos & cafés','Food & cafés'], 'فواتير ماء وكهرباء':['Eau & électricité','Utilities'], 'هاتف وإنترنت':['Téléphone & internet','Phone & internet'], 'نقل':['Transport','Transport'], 'صحة ودواء':['Santé','Health'], 'سكن وكراء':['Logement','Housing'], 'سيارة وصيانة':['Voiture','Car'], 'ملابس':['Vêtements','Clothing'], 'تعليم وكتب':['Éducation','Education'], 'ترفيه وسفر':['Loisirs & voyages','Leisure & travel'], 'هدايا وصدقات':['Cadeaux & dons','Gifts & charity'], 'أخرى':['Autre','Other'], 'راتب':['Salaire','Salary'], 'عمل حر':['Freelance','Freelance'], 'مبيعات':['Ventes','Sales'], 'هدية':['Cadeau','Gift'] };
 const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
@@ -1006,6 +1010,7 @@ function openSettings() { SV = 'main'; renderSettings(); openSheet(); }
 function renderSettings() {
   if (SV === 'cats') return renderCats();
   if (SV === 'admin') return renderAdmin();
+  if (SV === 'admuser') return renderAdmUser();
   const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l, i]) => `<button data-act="${act}" data-v="${esc(v)}" class="${cur === v ? 'on' : ''}">${i ? ic(i) : ''}${esc(l)}</button>`).join('')}</div>`;
   const ok = !S.pending.length, remindOn = !S.me || S.me.remind !== false;
   sheet.innerHTML = `
@@ -1060,10 +1065,10 @@ function renderCats() {
 }
 
 // ---------- لوحة التحكم (للمدير فقط؛ الخادم يرفض غيره) ----------
-const AD = { d: null, err: false, arm: null, busy: null };
+const AD = { d: null, err: false, arm: null, busy: null, inv: null, u: null, ud: null };
 const OPS = { signup: 'طلب تسجيل', verify: 'تأكيد البريد', login: 'دخول', resend: 'إعادة الرمز', forgot: 'نسيت كلمة السر', reset: 'تغيير كلمة السر',
-  approve: 'موافقة مسبقة', activate: 'تفعيل', suspend: 'إيقاف', delete: 'حذف' };
-const RES = { ok: 'نجح', BAD_LOGIN: 'كلمة سر خاطئة', PENDING: 'قيد المراجعة', LIMIT: 'محاولات كثيرة', MAIL_LIMIT: 'حد البريد', CODE: 'رمز خاطئ', CODE_EXPIRED: 'رمز منتهٍ' };
+  approve: 'موافقة مسبقة', activate: 'تفعيل', suspend: 'إيقاف', delete: 'حذف', invite: 'دعوة جديدة', revoke: 'إلغاء دعوة' };
+const RES = { ok: 'نجح', BAD_LOGIN: 'كلمة سر خاطئة', PENDING: 'قيد المراجعة', LIMIT: 'محاولات كثيرة', MAIL_LIMIT: 'حد البريد', CODE: 'رمز خاطئ', CODE_EXPIRED: 'رمز منتهٍ', INVITE: 'دعوة غير صالحة' };
 async function loadAdmin() {
   AD.err = false;
   try { AD.d = await call('adminData'); } catch (e) { AD.err = true; }
@@ -1076,12 +1081,26 @@ function renderAdmin() {
     : `${u.pending ? `<button class="ib on" data-act="admset" data-v="${u.id}" aria-label="${t('admOn')}" title="${t('admOn')}">${ic('user-check')}</button>`
       : `<button class="trash" data-act="admset" data-v="${u.id}" aria-label="${t('admOff')}" title="${t('admOff')}">${ic('user-x')}</button>`}
        <button class="trash" data-act="admdel" data-v="${u.id}" aria-label="${t('del')}">${ic('trash-2')}</button>`);
+  const view = u => `<button class="trash" data-act="admuser" data-v="${u.id}" aria-label="${t('admView')}" title="${t('admView')}">${ic('activity')}</button>`;
   const row = u => `<div class="rl adm"><span class="av" style="--c:${avColor(u.name || u.email)}">${esc(initials(u.name || u.email))}</span>
       <span class="x">${esc(u.name)}<small class="sub">${esc(u.email)}</small>
         ${u.pending || !(u.inc || u.exp) ? '' : `<small class="sub amt">${t('income')} <i class="in">${money(u.inc)}</i> · ${t('expenses')} <i class="out">${money(u.exp)}</i> ${esc(cur())}</small>`}
         <small class="sub">${u.pending ? t('admSince', { d: bd(u.date) }) : [t('admOpsN', { n: u.tx }), u.debts ? t('admDebtsN', { n: u.debts }) : '', u.last ? t('admLast', { d: bd(u.last) }) : t('admNever')].filter(Boolean).join(' · ')}</small></span>
-      ${acts(u)}</div>${AD.arm === u.id ? `<p class="hint" style="margin:0;padding:0 14px 10px;text-align:start">${t('admDelWarn')}</p>` : ''}`;
+      ${view(u)}${acts(u)}</div>${AD.arm === u.id ? `<p class="hint" style="margin:0;padding:0 14px 10px;text-align:start">${t('admDelWarn')}</p>` : ''}`;
   const bd = x => '<bdi class="nw">' + esc(x) + '</bdi>';   // التاريخ يبقى بترتيبه وفي سطر واحد داخل النص العربي
+  const ST = { open: 'invOpen', used: 'invUsed', off: 'invOff', expired: 'invExp' };
+  const invRow = x => `<div class="rl adm"><span class="x"><b class="num code">${esc(x.code)}</b> <small class="tag st-${x.st}">${t(ST[x.st])}</small>
+      <small class="sub">${x.st === 'used' ? esc(x.email) + ' · ' + bd(x.used) : t('invUntil', { d: bd(x.exp) })}</small></span>
+      ${x.st === 'open' ? `<button class="trash" data-act="invshare" data-v="${x.code}" aria-label="${t('invShare')}">${ic('link')}</button>
+        <button class="trash" data-act="invrevoke" data-v="${x.code}" aria-label="${t('invRevoke')}" title="${t('invRevoke')}">${ic('x')}</button>` : ''}</div>`;
+  const fresh = AD.inv ? `<div class="card invnew"><p class="hint start">${t('invHint')}</p>
+      <input class="invlink" readonly value="${esc(invLink(AD.inv.code))}" aria-label="${t('admNewInv')}">
+      <div class="g2b"><button class="btn" data-act="invcopy" data-v="${AD.inv.code}">${ic('check')}${t('invCopy')}</button>
+      <button class="btn ghost" data-act="invshare" data-v="${AD.inv.code}">${ic('link')}${t('invShare')}</button></div></div>` : '';
+  const feedRow = o => `<div class="rl adm"><span class="x">${esc(o.who)} · ${esc(o.k === 'debt' ? t(o.dir + 'F') + ' · ' + o.label : o.k === 'pay' ? t('feedPay') + ' · ' + o.label : catLabel(o.label))}
+      <small class="sub">${[o.note ? esc(o.note) : '', bd(o.date)].filter(Boolean).join(' · ')}</small></span>
+      <span class="amt ${o.k === 'income' ? 'income' : o.k === 'debt' || o.k === 'pay' ? (o.dir || 'lent') : ''}">${money(o.amount)}</span>
+      <button class="trash" data-act="admuser" data-v="${esc(o.uid)}" aria-label="${t('admView')}">${ic('activity')}</button></div>`;
   const pend = d ? d.users.filter(u => u.pending) : [], act = d ? d.users.filter(u => !u.pending) : [];
   sheet.innerHTML = `
     <div class="grab"></div>
@@ -1091,9 +1110,39 @@ function renderAdmin() {
       <div class="kpis">${kpi('users', '#16A34A', act.length, t('admUsers'))}${kpi('hourglass', '#D97706', pend.length, t('admPend'))}
         ${kpi('activity', '#6E5BF2', d.totals.tx, t('admOps'))}${kpi('mail', '#0891B2', d.quota, t('admMail'))}
         ${kpi('arrow-down-left', '#0FA37A', money(d.totals.inc), t('admInc'))}${kpi('arrow-up-right', '#E5486A', money(d.totals.exp), t('admExp'))}</div>
-      <div class="grp"><h3>${t('admWaiting')}</h3><div class="rows">${pend.length ? pend.map(row).join('') : `<p class="hint">${t('admNone')}</p>`}</div></div>
+      <div class="grp"><h3>${t('admInv')}</h3>
+        <button class="btn" data-act="invnew" ${AD.busy === 'inv' ? 'disabled' : ''}>${ic('user-plus')}${t(AD.busy === 'inv' ? 'wait' : 'admNewInv')}</button>${fresh}
+        <div class="rows">${(d.invites || []).length ? d.invites.map(invRow).join('') : `<p class="hint">${t('invNone')}</p>`}</div></div>
       <div class="grp"><h3>${t('admAll')} (${act.length})</h3><div class="rows">${act.map(row).join('')}</div></div>
+      ${pend.length ? `<div class="grp"><h3>${t('admWaiting')}</h3><div class="rows">${pend.map(row).join('')}</div></div>` : ''}
+      <div class="grp"><h3>${t('admFeed')}</h3><div class="rows">${(d.feed || []).length ? d.feed.map(feedRow).join('') : `<p class="hint">${t('admNoTx')}</p>`}</div></div>
       <div class="grp"><h3>${t('admLog')}</h3><div class="rows log">${d.log.map(r => `<div class="rl"><span class="x">${esc(OPS[r[1]] || r[1])} <small class="${r[3] === 'ok' ? 'good' : 'bad'}">${esc(RES[r[3]] || r[3])}</small><small class="sub">${esc(r[2])}</small></span><small class="num">${esc(r[0].slice(5))}</small></div>`).join('')}</div></div>`}
+    </div>`;
+}
+const invLink = c => location.origin + location.pathname + '#i=' + c;
+// عمليات حساب واحد، كما يراها صاحبها
+async function loadAdmUser(id) {
+  AD.u = id; AD.ud = null; SV = 'admuser'; renderAdmUser();
+  try { AD.ud = await call('adminUser', { id }); } catch (e) { AD.ud = false; }
+  if (SV === 'admuser' && AD.u === id) renderAdmUser();
+}
+function renderAdmUser() {
+  const d = AD.ud, u = AD.d && AD.d.users.find(x => x.id === AD.u) || {}, bd = x => '<bdi class="nw">' + esc(x) + '</bdi>';
+  const tx = d ? d.tx.slice().sort((a, b) => b.date.localeCompare(a.date)) : [];
+  const paid = id => d.pays.filter(p => p.debt === id).reduce((a, p) => a + p.amount, 0);
+  sheet.innerHTML = `
+    <div class="grab"></div>
+    <div class="shh"><button class="ib flip" data-act="admback" aria-label="${t('back')}">${ic('chevron-left')}</button><h2>${esc(u.name || '')}</h2><span></span></div>
+    <div class="mid" style="padding:6px 0 20px">${!d ? `<p class="hint">${t(d === false ? 'admFail' : 'admLoad')}</p>` : `
+      <p class="hint" style="margin-top:0">${esc(d.me.email)}</p>
+      <div class="kpis"><div class="card kpi"><b class="num" style="color:var(--in)">${money(u.inc || 0)}</b><small>${t('admInc')}</small></div>
+        <div class="card kpi"><b class="num" style="color:var(--out)">${money(u.exp || 0)}</b><small>${t('admExp')}</small></div></div>
+      <div class="grp"><h3>${t('admTx')} (${tx.length})</h3><div class="rows">${tx.length ? tx.map(x => `<div class="rl adm"><span class="x">${esc(catLabel(x.category))}
+          <small class="sub">${[x.note ? esc(x.note) : '', bd(x.date)].filter(Boolean).join(' · ')}</small></span>
+          <span class="amt ${x.type === 'income' ? 'income' : ''}">${money(x.amount)}</span></div>`).join('') : `<p class="hint">${t('admNoTx')}</p>`}</div></div>
+      ${d.debts.length ? `<div class="grp"><h3>${t('debts')} (${d.debts.length})</h3><div class="rows">${d.debts.map(x => `<div class="rl adm"><span class="x">${esc(x.person)}
+          <small class="sub">${t(x.dir + 'F')} · ${bd(x.date)} · ${t('paidOf', { a: money(paid(x.id)), b: money(x.amount) })}</small></span>
+          <span class="amt ${x.dir}">${money(x.amount)}</span></div>`).join('')}</div></div>` : ''}`}
     </div>`;
 }
 async function adminDo(fn, id, arg) {
@@ -1175,7 +1224,21 @@ const ACT = {
   cats: () => { SV = 'cats'; renderSettings(); },
   back: () => { SV = 'main'; renderSettings(); },
   admin: () => { SV = 'admin'; AD.arm = null; renderAdmin(); loadAdmin(); },
-  admreload: () => { AD.d = null; renderAdmin(); loadAdmin(); },
+  admreload: () => { AD.d = null; AD.inv = null; renderAdmin(); loadAdmin(); },
+  admuser: v => loadAdmUser(v),
+  admback: () => { SV = 'admin'; renderAdmin(); },
+  invnew: async () => {
+    AD.busy = 'inv'; renderAdmin();
+    try { AD.inv = await call('adminInvite'); } catch (e) { toast(t('errNet'), true); }
+    AD.busy = null; await loadAdmin();
+  },
+  invcopy: async v => { try { await navigator.clipboard.writeText(invLink(v)); toast(t('invCopied')); } catch (e) { const i = $('.invlink'); if (i) i.select(); } },
+  invshare: async v => {
+    const text = t('invMsg', { l: invLink(v), c: v });
+    if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} return; }
+    open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  },
+  invrevoke: v => { AD.inv = AD.inv && AD.inv.code === v ? null : AD.inv; adminDo('adminRevoke', v, { code: v }); },
   admset: v => { const u = AD.d.users.find(x => x.id === v); if (u) adminDo('adminSet', v, { active: u.pending }); },
   admdel: v => { if (AD.arm !== v) { AD.arm = v; return renderAdmin(); } adminDo('adminDelete', v); },
   sync: () => flush().then(renderSettings),
@@ -1250,9 +1313,9 @@ document.addEventListener('keydown', e => {
 
 // ---------- الحساب: الدخول، التسجيل برمز يُرسل إلى البريد، ونسيان كلمة السر ----------
 // mode: login | signup | code (بعد التسجيل) | forgot | reset (بعد طلب الرمز)
-const A = { mode: 'login', email: '', err: '' };
+const A = { mode: 'login', email: '', err: '', inv: '' };
 const ERRS = { BAD_LOGIN: 'errBadLogin', CODE: 'errCode', CODE_EXPIRED: 'errCodeExp', LIMIT: 'errLimit', MAIL_LIMIT: 'errMail',
-  'INVALID: email': 'errEmail', 'INVALID: name': 'errName', 'INVALID: password': 'errPw' };
+  INVITE: 'errInv', 'INVALID: email': 'errEmail', 'INVALID: name': 'errName', 'INVALID: password': 'errPw' };
 function renderAuth() {
   $('#dock').innerHTML = '';
   const m = A.mode, f = (id, icon, type, ph, ac, extra) =>
@@ -1263,7 +1326,8 @@ function renderAuth() {
     .replace('</label>', `<button type="button" class="eye" data-act="pweye" aria-label="${t('showPw')}" aria-pressed="false">${ic('eye')}</button></label>`);
   const body = {
     login: emailF + pwF(t('password'), 'current-password'),
-    signup: f('aName', 'user-round', 'text', t('fullName'), 'name', 'maxlength="60" required') + emailF + pwF(t('password') + ' · ' + t('pwHint'), 'new-password'),
+    signup: f('aInv', 'key-round', 'text', t('invCode'), 'off', `maxlength="12" autocapitalize="characters" spellcheck="false" value="${esc(A.inv)}" required`)
+      + f('aName', 'user-round', 'text', t('fullName'), 'name', 'maxlength="60" required') + emailF + pwF(t('password') + ' · ' + t('pwHint'), 'new-password'),
     code: `<p class="hint start">${esc(t('codeSent', { e: '\u2068' + A.email + '\u2069' }))}</p>` + codeF,
     forgot: `<p class="hint start">${t('resetB')}</p>` + emailF,
     reset: `<p class="hint start">${esc(t('codeSent', { e: '\u2068' + A.email + '\u2069' }))}</p>` + codeF + pwF(t('newPw') + ' · ' + t('pwHint'), 'new-password'),
@@ -1293,6 +1357,8 @@ async function authSubmit(e) {
   const email = (m === 'code' || m === 'reset' ? A.email : v('aEmail')).toLowerCase(), pw = ($('#aPw') || { value: '' }).value;
   const err = k => { $('#aErr').textContent = t(k); };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('errEmail');
+  if (m === 'signup') A.inv = v('aInv').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (m === 'signup' && A.inv.length !== 8) return err('errInv');
   if (m === 'signup' && v('aName').length < 2) return err('errName');
   if ((m === 'signup' || m === 'reset') && pw.length < 8) return err('errPw');
   if ((m === 'code' || m === 'reset') && !/^\d{6}$/.test(v('aCode'))) return err('errCode');
@@ -1303,7 +1369,7 @@ async function authSubmit(e) {
     if (m === 'login') return signedIn(await pub('login', { email, password: pw }));
     if (m === 'code') return signedIn(await pub('verify', { email, code: v('aCode') }));
     if (m === 'reset') return signedIn(await pub('reset', { email, code: v('aCode'), password: pw }));
-    const r = await pub(m === 'signup' ? 'signup' : 'forgot', m === 'signup' ? { email, name: v('aName'), password: pw } : { email });
+    const r = await pub(m === 'signup' ? 'signup' : 'forgot', m === 'signup' ? { email, name: v('aName'), password: pw, invite: A.inv } : { email });
     if (r && r.s) return signedIn(r); // بريد موافق عليه مسبقا: دخول مباشر بلا رمز
     A.email = email; A.mode = m === 'signup' ? 'code' : 'reset'; A.err = ''; renderAuth();
     $('#aCode').focus();
@@ -1322,6 +1388,8 @@ let lastLoad = Date.now();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && live() && Date.now() - lastLoad > 60000 && !$('#ov').classList.contains('open')) { lastLoad = Date.now(); load(); }
 });
+const invL = /[#&]i=([A-Za-z0-9]{8})/.exec(location.hash);
+if (invL) { history.replaceState(null, '', location.pathname + location.search); if (!ME) { A.inv = invL[1].toUpperCase(); A.mode = 'signup'; } }
 ME ? load() : renderAuth();
 </script>
 </body>
